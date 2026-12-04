@@ -87,7 +87,7 @@ calc:
     # Zählerstände
     wp_el_kwh:    heizung/loxone/wp_strom_kwh       # Stromzähler WP, Zählerstand kWh
     wp_el_w:      null                              # Momentanleistung W (gleicher Zähler) -> Stromaufteilung
-    t_quelle:     null                              # Soletemperatur (CAN 01d4 QUELLE_IST) -> kennlinie_wp
+    t_quelle:     heizung/loxone/Quelle_vl/         # Soletemperatur Eintritt WP (Loxone) -> kennlinie_wp
     stab_el_kwh:  null                              # Elektroeinsatz, Zählerstand kWh
     # Warmwasser (Trinkwasserseite)
     ww_liter:     heizung/loxone/ww_liter           # Wasserzähler, Zählerstand Liter
@@ -116,10 +116,10 @@ calc:
   # Methode E «WP-Kennlinie»: Heizwärme = Laufzeit Heizen × p_th(T_quelle)
   # p_th = p_th_kw + dp_th_pro_k × T_quelle (ohne t_quelle: konstant p_th_kw). null = aus.
   kennlinie_wp:
-    # 13.5 kW: gemessen 03.12.2026 (FBH-Wärme 79.3 kWh / 5.87 h Heizlaufzeit, Sole ~8–10 °C,
-    # Fühler neu montiert und im Wasserbad kalibriert). Gilt so nur ohne t_quelle; sobald
-    # t_quelle gesetzt ist, auf ~11 (Wert bei Sole 0 °C) zurück, sonst doppelt gezählt.
-    p_th_kw: 13.5
+    # Heizleistung bei Sole 0 °C. Abgeleitet aus der Messung 03.12.2026 (FBH-Wärme 79.3 kWh /
+    # 5.87 h Heizlaufzeit = 13.5 kW bei Sole ~8–10 °C): 13.5 − 0.3 × 9 ≈ 11.
+    # Ohne t_quelle stattdessen 13.5 eintragen (konstante Leistung bei der aktuellen Soletemperatur).
+    p_th_kw: 11.0
     dp_th_pro_k: 0.3
 
   # FBH-Durchfluss und Stellantriebe (Loxone, 0–100 %). Ohne Stellantriebe gilt
