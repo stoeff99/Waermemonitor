@@ -116,7 +116,10 @@ calc:
   # Methode E «WP-Kennlinie»: Heizwärme = Laufzeit Heizen × p_th(T_quelle)
   # p_th = p_th_kw + dp_th_pro_k × T_quelle (ohne t_quelle: konstant p_th_kw). null = aus.
   kennlinie_wp:
-    p_th_kw: null              # Annahme für die WPF 10: etwa 11 kW bei Sole 0 °C
+    # 13.5 kW: gemessen 03.12.2026 (FBH-Wärme 79.3 kWh / 5.87 h Heizlaufzeit, Sole ~8–10 °C,
+    # Fühler neu montiert und im Wasserbad kalibriert). Gilt so nur ohne t_quelle; sobald
+    # t_quelle gesetzt ist, auf ~11 (Wert bei Sole 0 °C) zurück, sonst doppelt gezählt.
+    p_th_kw: 13.5
     dp_th_pro_k: 0.3
 
   # FBH-Durchfluss und Stellantriebe (Loxone, 0–100 %). Ohne Stellantriebe gilt
