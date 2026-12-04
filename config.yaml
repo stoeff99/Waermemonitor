@@ -116,10 +116,10 @@ calc:
   # Methode E «WP-Kennlinie»: Heizwärme = Laufzeit Heizen × p_th(T_quelle)
   # p_th = p_th_kw + dp_th_pro_k × T_quelle (ohne t_quelle: konstant p_th_kw). null = aus.
   kennlinie_wp:
-    # Heizleistung bei Sole 0 °C. Abgeleitet aus der Messung 03.12.2026 (FBH-Wärme 79.3 kWh /
-    # 5.87 h Heizlaufzeit = 13.5 kW bei Sole ~8–10 °C): 13.5 − 0.3 × 9 ≈ 11.
-    # Ohne t_quelle stattdessen 13.5 eintragen (konstante Leistung bei der aktuellen Soletemperatur).
-    p_th_kw: 11.0
+    # Heizleistung bei Sole 0 °C laut Datenblatt WPF 10: 9.9 kW (B0). Bewusst Datenblatt statt
+    # FBH-Messung, damit die Kennlinie ein unabhängiger Gegencheck bleibt.
+    # Messung 03.12.2026: 13.5 kW bei Sole ~8–10 °C (Kennlinie hier: 9.9 + 0.3 × 9 = 12.6).
+    p_th_kw: 9.9
     dp_th_pro_k: 0.3
 
   # FBH-Durchfluss und Stellantriebe (Loxone, 0–100 %). Ohne Stellantriebe gilt
